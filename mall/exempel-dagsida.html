@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISTA BUSSEN · Dagsbesked · Dag 6</title>
+<style>
+  :root{
+    --ink:#17150F; --paper:#FAF7EF; --gold:#E6B31E;
+    --grey:#6B665C; --line:#E4DFD2; --alert:#FFF4D6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Barlow",-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--paper); color:var(--ink); font-size:17px; line-height:1.35;
+  }
+
+  /* ---------- Toppnavigering (fast, samma på alla sidor) ---------- */
+  .topnav{
+    position:sticky;top:0;z-index:20;
+    background:#EDE8DC;
+    border-bottom:1px solid var(--line);
+    display:flex;gap:6px;
+    padding:8px 12px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .topnav::-webkit-scrollbar{display:none;}
+  .navbtn{
+    flex:0 0 auto;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:5px 12px;
+    border-radius:12px;
+    text-decoration:none;
+    white-space:nowrap;
+    border:1px solid var(--line);
+    line-height:1.2;
+    min-height:36px;
+  }
+  .navbtn .nb-label{
+    font-family:"Barlow Condensed","Arial Narrow",sans-serif;
+    font-weight:700;font-size:14px;
+  }
+  .navbtn .nb-date{
+    font-size:10px;font-weight:600;opacity:.72;
+    letter-spacing:.02em;
+  }
+  .navbtn-neutral{ background:#fff; color:var(--ink); }
+  .navbtn-day{ background:var(--gold); color:var(--ink); border-color:var(--gold); }
+  .navbtn-current{ background:var(--ink); color:var(--gold); border-color:var(--ink); }
+  .navbtn-current .nb-date{ opacity:.85; }
+  .navbtn-pink{ background:#F0A8C6; color:var(--ink); border-color:#F0A8C6; }
+  .navbtn-pink.navbtn-current{ background:var(--ink); color:#F0A8C6; border-color:var(--ink); }
+  .navbtn-blue{ background:#9DC3E6; color:var(--ink); border-color:#9DC3E6; }
+  .navbtn-blue.navbtn-current{ background:var(--ink); color:#9DC3E6; border-color:var(--ink); }
+  .navbtn-reserve{ background:#A9D6A9; color:var(--ink); border-color:#A9D6A9; }
+  .navbtn-reserve.navbtn-current{ background:var(--ink); color:#A9D6A9; border-color:var(--ink); }
+  @keyframes nyblink{0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,.85);}50%{box-shadow:0 0 0 5px rgba(255,122,26,0);}}
+  .navbtn-nyday{ background:#FF7A1A; color:#fff; border-color:#FF7A1A; animation:nyblink 1.15s ease-in-out infinite; }
+  .navbtn-nyday .nb-label{ color:#fff; font-weight:800; }
+  .navbtn-nyday .nb-date{ color:#fff; opacity:.95; font-weight:700; }
+  .navbtn-nyday.navbtn-current{ background:var(--ink); color:#FF7A1A; border-color:#FF7A1A; }
+  @keyframes nybannerpulse{0%,100%{opacity:1;}50%{opacity:.68;}}
+  .nyday-banner{ background:#FF7A1A; color:#fff; font-family:"Barlow Condensed","Arial Narrow",sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:.05em; text-align:center; padding:13px 14px; border-radius:12px; margin-bottom:16px; font-size:18px; line-height:1.15; animation:nybannerpulse 1.15s ease-in-out infinite; }
+
+  /* ---------- Kontaktuppgifter (fast, samma på alla sidor) ---------- */
+  .contact{margin-top:22px;}
+  .contact summary{
+    list-style:none;cursor:pointer;
+    background:var(--ink);color:var(--gold);
+    font-family:"Barlow Condensed","Arial Narrow",sans-serif;
+    font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.06em;
+    border-radius:12px;padding:12px 16px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .contact summary::-webkit-details-marker{display:none;}
+  .contact[open] summary{border-radius:12px 12px 0 0;}
+  .contact .pil{color:var(--gold);font-weight:800;transition:transform .15s;}
+  .contact[open] .pil{transform:rotate(90deg);}
+  .contactbody{
+    background:#fff;border:1px solid var(--line);border-top:none;
+    border-radius:0 0 12px 12px;padding:4px 0;
+  }
+  .crow{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:10px 16px;border-bottom:1px dashed var(--line);
+  }
+  .crow:last-child{border-bottom:none;}
+  .crow .cn{font-weight:700;font-size:15px;}
+  .crow .cr{font-size:12px;color:var(--grey);}
+  .crow a.ctel{
+    background:var(--alert);color:var(--ink);
+    font-weight:700;font-size:14px;text-decoration:none;
+    padding:7px 12px;border-radius:8px;white-space:nowrap;
+    border:1px solid var(--gold);
+    display:inline-block;min-width:118px;text-align:center;box-sizing:border-box;
+  }
+
+  header{ position:sticky;top:46px;z-index:10; background:var(--ink);color:#fff; padding:10px 16px 12px; }
+  .brand{color:var(--gold);font-weight:800;letter-spacing:.12em;font-size:13px;}
+  .dayrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:2px;}
+  .daybig{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:34px;line-height:1;}
+  .daybig span{color:var(--gold);}
+  .datum{font-size:15px;font-weight:600;color:#EDE8DC;}
+  .nextline{margin-top:6px;font-size:14px;color:var(--gold);font-weight:700;}
+  main{padding:14px 14px 40px;max-width:520px;margin:0 auto;}
+  .soon{
+    background:var(--alert);border:1.5px dashed var(--ink);border-radius:12px;
+    padding:14px 16px;margin-bottom:18px;font-size:15px;
+  }
+  .soon b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:14px;}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+  .chip .l{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey);text-transform:uppercase;}
+  .chip .v{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;line-height:1.1;}
+  .chip .s{font-size:13px;color:var(--grey);}
+  h2{
+    font-family:"Barlow Condensed","Arial Narrow",sans-serif;
+    font-weight:800;font-size:20px;letter-spacing:.06em;text-transform:uppercase;margin:22px 0 10px;
+  }
+  .notering{
+    background:var(--alert);border:1px solid var(--line);border-radius:10px;
+    padding:10px 14px;font-size:14px;margin-bottom:14px;
+  }
+  .timeline{position:relative;padding-left:20px;}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:4px;background:var(--gold);border-radius:2px;}
+  .stop{position:relative;margin-bottom:10px;}
+  .stop::before{content:"";position:absolute;left:-18px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:3px solid var(--gold);}
+  .band{background:var(--gold);color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:700;font-size:15px;margin-bottom:10px;position:relative;}
+  .band::before{content:"";position:absolute;left:-18px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--ink);}
+  .band .btid{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:20px;margin-right:8px;}
+  footer{padding:20px 16px 34px;text-align:center;font-size:12px;color:var(--grey);}
+
+  .scard{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px;}
+  .scard summary{list-style:none;cursor:pointer;padding:12px 14px;}
+  .scard summary::-webkit-details-marker{display:none;}
+  .scard .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .scen{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:20px;color:var(--gold);background:var(--ink);border-radius:6px;padding:1px 8px;}
+  .meta{font-size:13px;color:var(--grey);font-weight:600;}
+  .manusdag{font-size:13px;color:var(--grey);font-weight:600;white-space:nowrap;}
+  .scenemeta-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;margin-left:auto;}
+  .scenecheck{
+    width:17px;height:17px;border:2px solid var(--ink);border-radius:4px;
+    cursor:pointer;flex:0 0 auto;background:#fff;
+  }
+  .scard.done .scenecheck{background:var(--gold);border-color:var(--gold);}
+  .scard.done .scen, .scard.done .meta, .scard.done .plats, .scard.done .beskr{
+    text-decoration:line-through;color:var(--grey);
+  }
+  .rekvgrupp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+  .rekvgrupp .rh{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;}
+  .rekvgrupp .rh .scen{font-size:18px;}
+  .rekvgrupp .rh .n{font-weight:700;}
+  .rekvgrupp ul{list-style:none;}
+  .rekvgrupp li{
+    padding:7px 0 7px 30px;position:relative;font-size:15px;
+    border-bottom:1px dashed var(--line);cursor:pointer;
+    -webkit-tap-highlight-color:rgba(230,179,30,.25);
+  }
+  .rekvgrupp li:last-child{border-bottom:none;}
+  .rekvgrupp li::before{
+    content:"";position:absolute;left:2px;top:8px;
+    width:15px;height:15px;border:2px solid var(--ink);border-radius:4px;background:#fff;
+  }
+  .rekvgrupp li.done-local{background:#E7F6E7;border-radius:8px;}
+  .rekvgrupp li.done-local::before{background:#2E9B2E;border-color:#2E9B2E;}
+  .rekvgrupp li.done-shared::before{background:var(--gold);border-color:var(--gold);}
+  .rekvgrupp li.done-shared b{text-decoration:line-through;color:var(--grey);}
+  .rekvgrupp li.done-shared .not{text-decoration:line-through;}
+  .rekvgrupp li .passign{display:none;margin-top:4px;font-size:12px;font-weight:700;color:#2E6BA8;}
+  .rekvgrupp li .passign.show{display:block;}
+  .rekvgrupp li .li-strike{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:2px 9px;cursor:pointer;}
+  .rekvgrupp li .li-strike.on{background:var(--ink);color:var(--gold);}
+  .rekvgrupp li b{font-weight:700;}
+  .rekvgrupp li .not{color:var(--grey);font-size:13px;display:block;}
+  .plats{font-weight:700;font-size:16px;margin-top:6px;}
+  .beskr{font-size:15px;margin-top:2px;}
+  .roller{font-size:13px;color:var(--grey);margin-top:6px;}
+  .roller b{color:var(--ink);font-weight:700;}
+  .manushint{margin-top:10px;font-size:13px;font-weight:700;color:var(--grey);display:flex;align-items:center;gap:6px;}
+  .manushint .pil{color:var(--gold);font-size:16px;font-weight:800;transition:transform .15s;}
+  .scard[open] .manushint .pil{transform:rotate(90deg);}
+  .scard[open] .manushint{color:var(--ink);}
+  .scard .manusbody{border-top:1px dashed var(--line);margin:0 14px;padding:14px 0 16px;}
+  .action{font-size:15px;margin:9px 0;color:var(--ink);}
+  .rollnamn{font-weight:800;letter-spacing:.06em;font-size:13.5px;margin-top:11px;color:var(--ink);}
+  .rollnamn::before{content:"";display:inline-block;width:9px;height:9px;background:var(--gold);border-radius:2px;margin-right:7px;vertical-align:baseline;}
+  .replik{font-size:16px;margin:2px 0 2px 16px;padding-left:10px;border-left:3px solid var(--line);}
+  .parentes{font-style:italic;color:var(--grey);font-size:13px;margin-left:16px;}
+  .manusnot{font-size:12.5px;color:var(--grey);font-style:italic;margin-top:4px;margin-bottom:8px;}
+  .obs{background:var(--alert);border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:14px;}
+  .obs li{margin-left:18px;margin-bottom:6px;font-size:15px;}
+  .obs li:last-child{margin-bottom:0;}
+
+  .rekvgrupp li .recur{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;color:#8a5a00;background:#FFEEBB;border:1px solid var(--gold);border-radius:6px;padding:1px 8px;text-decoration:none;}
+  .rekvgrupp li.done .recur{text-decoration:none;color:#8a5a00;opacity:1;}
+
+  .navhint{text-align:center;font-size:11px;color:var(--grey);padding:4px 0 2px;letter-spacing:.04em;opacity:.85;}
+  .navbtn.nav-past{opacity:.5;}
+  .navbtn.nav-past .nb-label{text-decoration:line-through;}
+  #nav-rest .nb-label{font-size:12px;}
+  .schemabanner{background:#FFE1E1;border:2px solid #C0392B;border-radius:12px;padding:12px 14px;margin-bottom:14px;}
+  .schemabanner .sb-h{font-weight:800;color:#C0392B;font-size:13px;text-transform:uppercase;letter-spacing:.05em;}
+  .schemabanner .sb-b{margin-top:4px;font-size:15px;white-space:pre-wrap;}
+  .schemaobs .schemaobs-h{font-weight:800;color:#C0392B;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+  .chip-link{display:block;text-decoration:none;color:inherit;-webkit-tap-highlight-color:rgba(230,179,30,.25);}
+  .chip-link:active{background:var(--alert);border-color:var(--gold);}
+  /* ---------- Ändringsmarkering (grön, slocknar automatiskt efter 7 dagar via JS) ---------- */
+  .chg-live{outline:2px solid #2E9B2E;outline-offset:2px;border-radius:8px;}
+  .rekvgrupp li.chg-live{outline-offset:-1px;background:#E7F6E7;}
+  .chg-badge{display:none;}
+  .chg-live > .chg-badge, .chg-live .chg-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;color:#fff;background:#2E9B2E;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle;}
+  .chg-legend{background:#E7F6E7;border:1.5px solid #2E9B2E;border-radius:10px;padding:8px 12px;margin-bottom:14px;font-size:13px;font-weight:600;color:#1f6b1f;}
+  /* Tidigare dagar – två knappar (veckla ut vänster/höger) + markera dagens datum */
+  .topnav.hide-past .nav-past{display:none !important;}
+  .navbtn-earlier{background:#EFE7D2 !important;border-color:#d9cfa8 !important;cursor:pointer;}
+  .navbtn-earlier .nb-label{color:#6b5e39 !important;font-weight:800;white-space:nowrap;}
+  .navbtn-earlier-right .nb-label::before{content:"\25B8 ";}
+  .navbtn-earlier-left .nb-label::before{content:"\25C2 ";}
+  .navbtn-today{outline:3px solid #F5B400 !important;outline-offset:-2px !important;box-shadow:0 0 0 2px rgba(245,180,0,.4);}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="navbtn navbtn-neutral" id="nav-manus" href="/Hela%20manuset.pdf" target="_blank" rel="noopener"><span class="nb-label">Hela manus (pdf)</span></a>
+  <a class="navbtn navbtn-neutral" id="nav-insplan" href="/Inspelningsplan.pdf" target="_blank" rel="noopener"><span class="nb-label">Insp.plan (pdf)</span></a>
+  <a class="navbtn navbtn-day" href="/manus-scen-for-scen/" style="background:#1E8E3E;border-color:#1E8E3E;"><span class="nb-label" style="color:#fff;">Manus scen för scen</span></a>
+  <a class="navbtn navbtn-day" href="/siffror/" style="background:#5AA0D6;border-color:#5AA0D6;"><span class="nb-label" style="color:#fff;">Prod.siffror</span></a>
+  <a class="navbtn navbtn-earlier navbtn-earlier-right" id="nav-earlier-right" href="#" role="button" onclick="gmToggleEarlier(event,'A')" style="display:none;"><span class="nb-label">Visa tidigare dagar</span></a>
+  <a class="navbtn navbtn-day" href="/dag-1/" data-navdate="2027-02-22"><span class="nb-label">Dag 1</span><span class="nb-date">Mån 22 feb</span></a>
+  <a class="navbtn navbtn-day" href="/dag-2/" data-navdate="2027-02-23"><span class="nb-label">Dag 2</span><span class="nb-date">Tis 23 feb</span></a>
+  <a class="navbtn navbtn-day" href="/dag-3/" data-navdate="2027-02-24"><span class="nb-label">Dag 3</span><span class="nb-date">Ons 24 feb</span></a>
+  <a class="navbtn navbtn-rep" href="/rep/" data-navdate="2027-02-25" style="background:#1E8E3E;border-color:#1E8E3E;"><span class="nb-label" style="color:#fff;">REP</span><span class="nb-date" style="color:#fff;opacity:.9;">Tor 25 feb</span></a>
+  <a class="navbtn navbtn-day" href="/dag-4/" data-navdate="2027-02-26"><span class="nb-label">Dag 4</span><span class="nb-date">Fre 26 feb</span></a>
+  <a class="navbtn navbtn-day" href="/dag-5/" data-navdate="2027-03-01"><span class="nb-label">Dag 5</span><span class="nb-date">Mån 1 mar</span></a>
+  <a class="navbtn navbtn-day navbtn-current" href="/dag-6/" data-navdate="2027-03-02"><span class="nb-label">Dag 6</span><span class="nb-date">Tis 2 mar</span></a>
+  <a class="navbtn navbtn-day" href="/dag-7/" data-navdate="2027-03-03"><span class="nb-label">Dag 7</span><span class="nb-date">Ons 3 mar</span></a>
+  <a class="navbtn navbtn-day" href="/dag-8/" data-navdate="2027-03-04"><span class="nb-label">Dag 8</span><span class="nb-date">Tor 4 mar</span></a>
+  <a class="navbtn navbtn-neutral" id="nav-strukna" href="/strukna-scener/"><span class="nb-label">Strukna scener</span></a>
+  <a class="navbtn navbtn-neutral" id="nav-manusdagar" href="/manusdagar/"><span class="nb-label">Manusdagar</span></a>
+</nav>
+<div class="navhint">‹ svep i sidled för fler dagar ›</div>
+
+<header>
+  <div class="brand">EXEMPELFILM AB · SISTA BUSSEN · DAGSBESKED</div>
+  <div class="dayrow">
+    <div class="daybig">DAG <span>6</span></div>
+    <div class="datum">Tis 2 mar</div>
+  </div>
+  <div class="nextline" id="nextline">Samling 08:00 · Busstationen → lunch i hamnen</div>
+</header>
+
+<main>
+
+  <div class="chips">
+    <a class="chip chip-link" href="https://www.google.com/maps/search/?api=1&query=Busstationen%20Exempelstad" target="_blank" rel="noopener"><span class="l">Samling</span><div class="v">08:00</div><div class="s">Busstationen ↗</div></a>
+    <div class="chip"><span class="l">Lunch</span><div class="v">12:30–13:15</div><div class="s">45 min</div></div>
+    <div class="chip"><span class="l">Tack för idag</span><div class="v">17:30</div><div class="s">2 3/8 sidor idag</div></div>
+    <div class="chip"><span class="l">Sol upp och ner</span><div class="v">06:52–17:48</div><div class="s">Exempelstad</div></div>
+  </div>
+
+  <h2>Planerade scener</h2>
+  <div class="timeline">
+    <div class="stop">
+  <details class="scard" data-key="scene-12">
+    <summary>
+      <div class="top"><span class="tid">08:45</span><span class="scen">12</span><span class="meta">EXT · DAG · 7/8</span><div class="scenemeta-right"><span class="manusdag">D.3</span><span class="scenecheck" onclick="event.preventDefault();event.stopPropagation();window.gmSceneClick(this)"></span></div></div>
+      <div class="plats">Busstationen, perrong 3</div>
+      <div class="beskr">Vera missar bussen. Tora ser det hända.</div>
+      <div class="roller">Roller: <b>Vera, Tora</b></div>
+      <div class="manushint">Manus <span class="pil">›</span></div>
+    </summary>
+        <div class="manusbody">
+          <p class="action">Bussen rullar iväg just som VERA kommer springande med väskan i handen. Hon stannar, andfådd, och tittar efter den.</p>
+          <p class="rollnamn">VERA</p>
+          <p class="replik">Varje gång. Varenda gång.</p>
+          <p class="action">TORA står vid tidtabellen och har sett alltihop. Hon säger ingenting, men flyttar sig lite åt sidan på bänken.</p>
+        </div>
+  </details>
+    </div>
+    <div class="stop">
+  <details class="scard" data-key="scene-13">
+    <summary>
+      <div class="top"><span class="tid">10:15</span><span class="scen">13</span><span class="meta">INT · DAG · 1 2/8</span><div class="scenemeta-right"><span class="manusdag">D.3</span><span class="scenecheck" onclick="event.preventDefault();event.stopPropagation();window.gmSceneClick(this)"></span></div></div>
+      <div class="plats">Väntsalen</div>
+      <div class="beskr">Vera och Tora delar en termos. Ali stänger kiosken.</div>
+      <div class="roller">Roller: <b>Vera, Tora, Ali</b></div>
+      <div class="manushint">Manus <span class="pil">›</span></div>
+    </summary>
+        <div class="manusbody">
+          <p class="action">Väntsalen är tom så nära stängning. ALI drar ner gallret framför kiosken, en bit i taget, så det inte ska skrapa.</p>
+          <p class="rollnamn">TORA</p>
+          <p class="parentes">(räcker fram termosen)</p>
+          <p class="replik">Den går klockan kvart över sex också. Men då är det den sista.</p>
+          <p class="rollnamn">VERA</p>
+          <p class="replik">Då tar jag den.</p>
+          <p class="action">Ali släcker skyltlampan. Rummet blir gult istället för vitt.</p>
+        </div>
+  </details>
+    </div>
+    <div class="band"><span class="btid">12:30</span>LUNCH 12:30–13:15 · hamnkrogen</div>
+    <div class="stop">
+  <details class="scard" data-key="scene-14">
+    <summary>
+      <div class="top"><span class="tid">14:00</span><span class="scen">14</span><span class="meta">EXT · KVÄLL · 2/8</span><div class="scenemeta-right"><span class="manusdag">D.3</span><span class="scenecheck" onclick="event.preventDefault();event.stopPropagation();window.gmSceneClick(this)"></span></div></div>
+      <div class="plats">Hamnen, vid kajkanten</div>
+      <div class="beskr">Bengt väntar på någon som inte kommer.</div>
+      <div class="roller">Roller: <b>Bengt</b></div>
+      <div class="manushint">Manus <span class="pil">›</span></div>
+    </summary>
+        <div class="manusbody">
+          <p class="action">BENGT står vid kajkanten med två kaffemuggar. Han dricker ur den ena. Den andra ställer han ifrån sig på pollaren och låter den stå.</p>
+        </div>
+  </details>
+    </div>
+    <div class="band"><span class="btid">17:30</span>Tack för idag 🙏</div>
+
+  </div>
+  <h2>OBS idag</h2>
+  <div class="obs">
+    <ul>
+      <li><b>Ta med varma kläder.</b> Scen 14 spelas utomhus vid vattnet.</li>
+      <li>Perrong 3 är avstängd för oss till 11:00, därefter delar vi den med linje 4.</li>
+    </ul>
+
+  </div>
+  <h2>Rekvisita &amp; props idag</h2>
+  <div class="rekvgrupp">
+    <div class="rh"><span class="scen">12</span><span class="n">Busstationen, perrong 3</span></div>
+    <ul>
+      <li data-key="prop-1" data-hubid="prop-101" onclick="window.gmToggle(this)"><b>Veras resväska</b><span class="not">Sliten, bruna lädergrepp</span><span class="passign"></span></li>
+      <li data-key="prop-2" data-hubid="prop-102" data-recurkey="tidtabell" onclick="window.gmToggle(this)"><b>Tidtabell i glasramen</b><span class="recur">↻ Återkommer — behövs även Dag 8</span><span class="passign"></span></li>
+    </ul>
+  </div>
+  <div class="rekvgrupp">
+    <div class="rh"><span class="scen">13</span><span class="n">Väntsalen</span></div>
+    <ul>
+      <li data-key="prop-3" data-hubid="prop-103" data-recurkey="termos" onclick="window.gmToggle(this)"><b>Toras termos</b><span class="not">Måste gå att skruva upp med en hand</span><span class="recur">↻ Återkommer</span><span class="passign"></span></li>
+      <li data-key="prop-4" data-hubid="prop-104" onclick="window.gmToggle(this)"><b>Galler till kiosken</b><span class="not">Ska gå tyst — oljas före tagning</span><span class="passign"></span></li>
+    </ul>
+  </div>
+  <div class="rekvgrupp">
+    <div class="rh"><span class="scen">14</span><span class="n">Hamnen, vid kajkanten</span></div>
+    <ul>
+      <li data-key="prop-5" data-hubid="prop-105" onclick="window.gmToggle(this)"><b>Två kaffemuggar av papp</b><span class="not">Den ena ska stå kvar i bild</span><span class="passign"></span></li>
+    </ul>
+  </div>
+  <h2>Platser</h2>
+  <div class="platser">
+    <a class="chip chip-link" href="https://www.google.com/maps/search/?api=1&query=Busstationen%20Exempelstad" target="_blank" rel="noopener"><span class="l">1 · Busstationen</span><div class="s">Samling + sc 12 &amp; 13 ↗</div></a>
+    <a class="chip chip-link" href="https://www.google.com/maps/search/?api=1&query=Hamnen%20Exempelstad" target="_blank" rel="noopener"><span class="l">2 · Hamnen</span><div class="s">Lunch + sc 14 ↗</div></a>
+  </div>
+
+  <details class="contact">
+    <summary>Kontaktuppgifter <span class="pil">›</span></summary>
+    <div class="contactbody">
+    <div class="crow"><div><div class="cn">Regissörens namn</div><div class="cr">Regi</div></div><a class="ctel" href="tel:0700000001">070-000 00 01</a></div>
+    <div class="crow"><div><div class="cn">Producentens namn</div><div class="cr">Producent</div></div><a class="ctel" href="tel:0700000002">070-000 00 02</a></div>
+    <div class="crow"><div><div class="cn">Inspelningsledarens namn</div><div class="cr">Insp.ledare</div></div><a class="ctel" href="tel:0700000003">070-000 00 03</a></div>
+    <div class="crow"><div><div class="cn">Fotografens namn</div><div class="cr">Foto</div></div><a class="ctel" href="tel:0700000004">070-000 00 04</a></div>
+    <div class="crow"><div><div class="cn">Ljudteknikerns namn</div><div class="cr">Ljud</div></div><a class="ctel" href="tel:0700000005">070-000 00 05</a></div>
+    <div class="crow"><div><div class="cn">Rekvisitörens namn</div><div class="cr">Rekvisita</div></div><a class="ctel" href="tel:0700000006">070-000 00 06</a></div>
+    <div class="crow"><div><div class="cn">Skådespelare 1</div><div class="cr">Vera</div></div><a class="ctel" href="tel:0700000007">070-000 00 07</a></div>
+    <div class="crow"><div><div class="cn">Skådespelare 2</div><div class="cr">Tora</div></div><a class="ctel" href="tel:0700000008">070-000 00 08</a></div>
+    <div class="crow"><div><div class="cn">Skådespelare 3</div><div class="cr">Ali</div></div><a class="ctel" href="tel:0700000009">070-000 00 09</a></div>
+    <div class="crow"><div><div class="cn">Skådespelare 4</div><div class="cr">Bengt</div></div><a class="ctel" href="tel:0700000010">070-000 00 10</a></div>
+    </div>
+  </details>
+
+  <footer>SISTA BUSSEN · Exempelfilm AB · Dagsbesked version 18 feb · Manus: inspelningsversion rev 20 feb · Ändringar meddelas i gruppchatten</footer>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "DIN_API_KEY",
+  authDomain: "DITT-PROJEKT.firebaseapp.com",
+  databaseURL: "https://DITT-PROJEKT-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "DITT-PROJEKT",
+  storageBucket: "DITT-PROJEKT.firebasestorage.app",
+  messagingSenderId: "DITT_SENDER_ID",
+  appId: "DITT_APP_ID"
+};
+const fbApp = initializeApp(firebaseConfig);
+const db = getDatabase(fbApp);
+const PAGE_ISO = "2027-03-02";
+
+// ---------- Admin-läge: sätts tyst en gång via ?admin=DITT_ADMINLOSENORD i adressen ----------
+(function(){
+  var params = new URLSearchParams(location.search);
+  if (params.get("admin") === "DITT_ADMINLOSENORD") {
+    try { localStorage.setItem("dagsbesked-admin", "1"); } catch(e) {}
+  }
+})();
+function isAdmin(){ try { return localStorage.getItem("dagsbesked-admin") === "1"; } catch(e) { return false; } }
+
+// ---------- Rekvisita: lokalt & personligt som standard, delat om admin ----------
+(function(){
+  /* === v3: eget lokalt + admin-override (senaste admin gäller för alla) === */
+  var NS = "dagsbesked:" + PAGE_ISO + ":";
+  var SSEL = document.querySelector(".scard[data-key^='scene-']") ? ".scard" : ".card";
+  document.querySelectorAll(SSEL+"[data-key^='scene-']").forEach(function(el){ if(el.classList.contains("done")) el.setAttribute("data-baked","1"); });
+  var sceneSnap={}, propSnap={};
+  function lg(k){ try{return localStorage.getItem(NS+k)==="1";}catch(e){return false;} }
+  function ls(k,v){ try{ v?localStorage.setItem(NS+k,"1"):localStorage.removeItem(NS+k);}catch(e){} }
+  function admin(){ try{return localStorage.getItem("dagsbesked-admin")==="1";}catch(e){return false;} }
+  function err(e){ alert("Kunde inte spara delat. Kontrollera internet. "+(e&&e.message||e)); }
+  function sceneShared(num){ var r=sceneSnap[PAGE_ISO+"_"+num]; return (r && typeof r.done==="boolean") ? r.done : null; }
+  function propShared(pid){ var v=propSnap[PAGE_ISO+"_"+pid]; return (v===true||v===false) ? v : null; }
+  function sceneEff(num){ var s=sceneShared(num); if(s!==null) return s; var el=document.querySelector(SSEL+"[data-key='scene-"+num+"']"); return !!((el&&el.getAttribute("data-baked")==="1")||lg("scene-"+num)); }
+  function propEff(pid){ var s=propShared(pid); if(s!==null) return s; return lg(pid); }
+  function paintScene(num){ var el=document.querySelector(SSEL+"[data-key='scene-"+num+"']"); if(el) el.classList.toggle("done", !!sceneEff(num)); }
+  function propStatus(pid){ var v=propSnap[PAGE_ISO+"_"+pid]; if(v==="struck"||v===true) return "struck"; if(v==="green") return "green"; return null; }
+  function paintProp(pid){ var el=document.querySelector("[data-key='"+pid+"']"); if(!el) return; var st=propStatus(pid); el.classList.remove("done","done-local","done-shared"); if(st==="struck") el.classList.add("done-shared"); else if(st==="green"||lg(pid)) el.classList.add("done-local"); }
+  function ensureStrikeBtns(){ document.querySelectorAll("li[data-key^='prop-']").forEach(function(li){ var pid=li.getAttribute("data-key"); var b=li.querySelector(".li-strike"); if(admin()){ if(!b){ b=document.createElement("button"); b.type="button"; b.className="li-strike"; b.addEventListener("click",function(ev){ ev.stopPropagation(); ev.preventDefault(); var st=propStatus(pid); set(ref(db,"sharedProps/"+PAGE_ISO+"_"+pid), st==="struck"?null:"struck").catch(err); }); li.appendChild(b); } b.textContent=(propStatus(pid)==="struck")?"Ångra strykning":"Stryk över"; b.classList.toggle("on", propStatus(pid)==="struck"); b.style.display=""; } else if(b){ b.style.display="none"; } }); }
+  function paintAll(){
+    document.querySelectorAll(SSEL+"[data-key^='scene-']").forEach(function(el){ paintScene(el.getAttribute("data-key").replace("scene-","")); });
+    document.querySelectorAll("[data-key^='prop-']").forEach(function(el){ paintProp(el.getAttribute("data-key")); });
+    ensureStrikeBtns();
+  }
+  window.gmSceneClick = function(chk){
+    var card = chk.closest(SSEL); if(!card) return;
+    var num = card.getAttribute("data-key").replace("scene-","");
+    if(admin()){ var want=!sceneEff(num); set(ref(db,"scenes/"+PAGE_ISO+"_"+num+"/done"),want).catch(err); ls("scene-"+num,false); card.classList.toggle("done",want); }
+    else if(sceneShared(num)===null){ ls("scene-"+num,!lg("scene-"+num)); paintScene(num); }
+  };
+  window.gmToggle = function(el){
+    if(!el) return;
+    var pid = el.getAttribute("data-key");
+    if(admin()){ var st=propStatus(pid); set(ref(db,"sharedProps/"+PAGE_ISO+"_"+pid), st==="green"?null:"green").catch(err); }
+    else { ls(pid, !lg(pid)); }
+    paintProp(pid);
+  };
+  onValue(ref(db,"scenes"), function(snap){ sceneSnap=snap.val()||{}; paintAll(); });
+  onValue(ref(db,"sharedProps"), function(snap){ propSnap=snap.val()||{}; paintAll(); });
+  var hubPropsSnap={}, recurAssignSnap={};
+  function paintAssign(){
+    document.querySelectorAll("li[data-key^='prop-']").forEach(function(el){
+      var sp=el.querySelector(".passign"); if(!sp) return;
+      var hid=el.getAttribute("data-hubid"), rk=el.getAttribute("data-recurkey");
+      var a=(hid && hubPropsSnap[hid]) ? hubPropsSnap[hid].assignedTo : null;
+      var names=Array.isArray(a)?a:(a?[a]:[]);
+      if(!names.length && rk && recurAssignSnap[rk]) names=[recurAssignSnap[rk]];
+      if(names.length){ sp.textContent="\uD83D\uDC64 "+names.join(", ")+" fixar detta"; sp.classList.add("show"); }
+      else { sp.textContent=""; sp.classList.remove("show"); }
+    });
+  }
+  onValue(ref(db,"hubProps"), function(snap){ hubPropsSnap=snap.val()||{}; paintAssign(); });
+  onValue(ref(db,"recurAssign"), function(snap){ recurAssignSnap=snap.val()||{}; paintAssign(); });
+  // === Live schemaändringar (styrs från "Ändra i schemat") ===
+  var sceneItems=[], sceneSlots=[];
+  (function(){ var seen=[];
+    document.querySelectorAll(".card[data-key^='scene-'], .scard[data-key^='scene-']").forEach(function(c){
+      var cont=c.closest(".stop")||c; if(seen.indexOf(cont)>=0) return; seen.push(cont);
+      cont.__key=c.getAttribute("data-key").replace("scene-","");
+      var m=document.createComment("scene-slot"); if(cont.parentNode){ cont.parentNode.insertBefore(m, cont); }
+      sceneItems.push(cont); sceneSlots.push(m);
+    });
+  })();
+  function byKey(k){ for(var i=0;i<sceneItems.length;i++){ if(sceneItems[i].__key===String(k)) return sceneItems[i]; } return null; }
+  function reorderScenes(swaps){ if(!sceneItems.length) return;
+    var keys=sceneItems.map(function(c){return c.__key;});
+    (swaps||[]).forEach(function(p){ if(!p||p.length<2)return; var i=keys.indexOf(String(p[0])), j=keys.indexOf(String(p[1])); if(i>=0&&j>=0){ var t=keys[i];keys[i]=keys[j];keys[j]=t; } });
+    sceneItems.forEach(function(c){ if(c.parentNode) c.parentNode.removeChild(c); });
+    keys.forEach(function(k,i){ var c=byKey(k), m=sceneSlots[i]; if(c&&m&&m.parentNode){ m.parentNode.insertBefore(c, m); } });
+  }
+  function applyTimes(times){ times=times||{};
+    sceneItems.forEach(function(cont){
+      var card=(cont.matches&&cont.matches(".card,.scard"))?cont:(cont.querySelector(".card,.scard")||cont);
+      var top=card.querySelector(".top"); if(!top) return;
+      var tidEl=top.querySelector(".tid"); var nt=times[cont.__key];
+      if(nt){ if(!tidEl){ tidEl=document.createElement("span"); tidEl.className="tid"; tidEl.setAttribute("data-made","1"); top.insertBefore(tidEl, top.firstChild); } else if(!tidEl.hasAttribute("data-made") && tidEl.getAttribute("data-orig")===null){ tidEl.setAttribute("data-orig", tidEl.textContent); } tidEl.textContent=nt; }
+      else if(tidEl){ if(tidEl.getAttribute("data-made")==="1"){ if(tidEl.parentNode) tidEl.parentNode.removeChild(tidEl); } else if(tidEl.getAttribute("data-orig")!==null){ tidEl.textContent=tidEl.getAttribute("data-orig"); tidEl.removeAttribute("data-orig"); } }
+    });
+  }
+  function applySchema(v){ v=v||{};
+    var main=document.querySelector("main");
+    var b=document.getElementById("schemabanner");
+    if(v.banner){ if(!b){ b=document.createElement("div"); b.id="schemabanner"; b.className="schemabanner"; if(main) main.insertBefore(b, main.firstChild); } var hh=b.querySelector(".sb-h")||b.appendChild(document.createElement("div")); hh.className="sb-h"; hh.textContent="\u26A0 Schema\u00e4ndring"; var pp=b.querySelector(".sb-b")||b.appendChild(document.createElement("div")); pp.className="sb-b"; pp.textContent=v.banner; b.style.display=""; }
+    else if(b && b.parentNode){ b.parentNode.removeChild(b); }
+    var nativeUl=document.querySelector(".obs:not(.schemaobs) ul");
+    var made=document.getElementById("schemaobs");
+    if(v.obs){ var lines=String(v.obs).split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);
+      if(nativeUl){ if(nativeUl.getAttribute("data-orig")===null||nativeUl.getAttribute("data-orig")===undefined) nativeUl.setAttribute("data-orig", nativeUl.innerHTML); nativeUl.innerHTML=""; lines.forEach(function(l){ var li=document.createElement("li"); li.textContent=l; nativeUl.appendChild(li); }); if(made&&made.parentNode) made.parentNode.removeChild(made); }
+      else { if(!made){ made=document.createElement("div"); made.id="schemaobs"; made.className="obs schemaobs"; var h2=document.createElement("div"); h2.className="schemaobs-h"; h2.textContent="OBS (live)"; made.appendChild(h2); var ul=document.createElement("ul"); made.appendChild(ul); var anc=document.getElementById("schemabanner"); if(anc&&anc.nextSibling){ anc.parentNode.insertBefore(made, anc.nextSibling); } else if(main){ main.insertBefore(made, main.firstChild); } } var ul2=made.querySelector("ul"); ul2.innerHTML=""; lines.forEach(function(l){ var li=document.createElement("li"); li.textContent=l; ul2.appendChild(li); }); }
+    } else { if(nativeUl && nativeUl.getAttribute("data-orig")!=null){ nativeUl.innerHTML=nativeUl.getAttribute("data-orig"); nativeUl.removeAttribute("data-orig"); } if(made&&made.parentNode) made.parentNode.removeChild(made); }
+    reorderScenes(v.swaps); applyTimes(v.times);
+  }
+  onValue(ref(db,"schemaEdits/"+PAGE_ISO), function(snap){ applySchema(snap.val()); });
+  paintAll(); paintAssign();
+})();
+</script>
+
+<script>
+(function(){
+  var M={jan:0,feb:1,mar:2,apr:3,maj:4,jun:5,jul:6,aug:7,sep:8,okt:9,nov:10,dec:11};
+  var now=new Date(); now.setHours(0,0,0,0);
+  var today=null,nextUp=null,lastDay=null;
+  document.querySelectorAll('.topnav .navbtn').forEach(function(a){
+    var d=a.querySelector('.nb-date'); if(!d) return;
+    if(a.classList.contains('navbtn-foto')||a.classList.contains('navbtn-rep')) return;
+    var m=d.textContent.trim().match(/(\d+)\s+([A-Za-zåäöÅÄÖ]+)/); if(!m) return;
+    var mo=M[m[2].toLowerCase().slice(0,3)]; if(mo==null) return;
+    var dt=new Date(2026, mo, parseInt(m[1],10)); dt.setHours(0,0,0,0);
+    a.__dt=dt; lastDay=a;
+    if(dt < now) a.classList.add('nav-past');
+    if(dt.getTime()===now.getTime()) today=a;
+    if(dt>=now && (!nextUp || dt<nextUp.__dt)) nextUp=a;
+  });
+  var target=today||nextUp||lastDay;
+  var path=location.pathname.replace(/index\.html$/,'');
+  if((path==='/'||path==='') && target && target.getAttribute('href')){ location.replace(target.getAttribute('href')); return; }
+  var cur=document.querySelector('.topnav .navbtn-current')||target;
+  var nav=document.querySelector('.topnav');
+  if(nav && cur && cur.getBoundingClientRect){
+    var nr=nav.getBoundingClientRect(), cr=cur.getBoundingClientRect();
+    nav.scrollLeft += (cr.left-nr.left) - (nav.clientWidth/2) + (cur.clientWidth/2);
+  }
+})();
+</script>
+<!-- navv2 -->
+<script>
+/* chgv1 — ändringsmarkering med 7-dagars livslängd */
+(function(){
+  try{
+    var now=new Date(); now.setHours(0,0,0,0); var any=false;
+    document.querySelectorAll('[data-changed]').forEach(function(el){
+      var d=el.getAttribute('data-changed'); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      var t=new Date(d+'T00:00:00'); t.setHours(0,0,0,0);
+      var days=Math.floor((now-t)/86400000);
+      if(days>=0 && days<7){ el.classList.add('chg-live'); any=true; }
+    });
+    if(any){ var m=document.querySelector('main');
+      if(m && !m.querySelector('.chg-legend')){
+        var lg=document.createElement('div'); lg.className='chg-legend';
+        lg.textContent='\uD83D\uDFE2 Gr\u00f6nmarkerat = \u00e4ndrat i planen den senaste veckan.';
+        m.insertBefore(lg, m.firstChild);
+      }
+    }
+  }catch(e){}
+})();
+</script>
+<script>
+/* Väderprognos från YR / met.no – live i webbläsaren, uppdateras automatiskt när prognosen blir tillgänglig (ca 10 dygn). Standard på alla dagsidor. */
+(function(){
+  try{
+    var mm = document.documentElement.innerHTML.match(/const PAGE_ISO = "([0-9-]+)"/);
+    var ISO = mm ? mm[1] : null; if(!ISO) return;
+    var chip=null;
+    document.querySelectorAll(".chip .l").forEach(function(l){ if(l.textContent.trim().indexOf("Sol upp")===0) chip=l.closest(".chip"); });
+    if(!chip) return;
+    var sub=chip.querySelector(".s"); if(!sub) return;
+    var today=new Date(); today.setHours(0,0,0,0);
+    var d=new Date(ISO+"T00:00:00");
+    var days=Math.round((d-today)/86400000);
+    if(days<0 || days>9) return;               /* utanför 10-dygnsfönstret: rör inte texten */
+    var LAT=59.000, LON=13.000;                /* byt till inspelningsortens koordinater */
+    fetch("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat="+LAT+"&lon="+LON)
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){
+        var ts=j.properties.timeseries, temps=[], symNoon=null, symAny=null, rain=0;
+        ts.forEach(function(e){
+          var t=new Date(e.time);
+          if(t.toLocaleDateString("sv-SE")!==ISO) return;
+          var det=e.data.instant && e.data.instant.details;
+          if(det && typeof det.air_temperature==="number") temps.push(det.air_temperature);
+          var six=e.data.next_6_hours, one=e.data.next_1_hours;
+          var sym=(six&&six.summary&&six.summary.symbol_code)||(one&&one.summary&&one.summary.symbol_code);
+          var pr=(six&&six.details&&six.details.precipitation_amount);
+          if(typeof pr!=="number") pr=(one&&one.details&&one.details.precipitation_amount)||0;
+          rain+=pr;
+          var h=t.getHours();
+          if(sym){ if(h>=10&&h<=15 && !symNoon) symNoon=sym; if(!symAny) symAny=sym; }
+        });
+        if(!temps.length) return;
+        var mn=Math.round(Math.min.apply(null,temps)), mx=Math.round(Math.max.apply(null,temps));
+        var info=describe(symNoon||symAny||"");
+        var extra = (rain>=1 && info.text.indexOf("egn")<0 && info.text.indexOf("kur")<0) ? " (nederbörd)" : "";
+        sub.innerHTML = info.emoji+" "+info.text+extra+" · "+mn+"–"+mx+"° ↗";
+        chip.setAttribute("data-vader","yr");
+      })
+      .catch(function(){});
+    function describe(code){
+      var base=(code||"").replace(/_(day|night|polartwilight)$/,"");
+      var map={
+        clearsky:["☀️","Klart"], fair:["🌤️","Mest sol"], partlycloudy:["⛅","Halvklart"],
+        cloudy:["☁️","Molnigt"], fog:["🌫️","Dimma"],
+        lightrainshowers:["🌦️","Lätta skurar"], rainshowers:["🌦️","Regnskurar"], heavyrainshowers:["🌧️","Kraftiga skurar"],
+        lightrainshowersandthunder:["⛈️","Skurar & åska"], rainshowersandthunder:["⛈️","Skurar & åska"], heavyrainshowersandthunder:["⛈️","Skurar & åska"],
+        lightrain:["🌦️","Lätt regn"], rain:["🌧️","Regn"], heavyrain:["🌧️","Kraftigt regn"],
+        lightrainandthunder:["⛈️","Regn & åska"], rainandthunder:["⛈️","Regn & åska"], heavyrainandthunder:["⛈️","Regn & åska"],
+        lightsleet:["🌨️","Snöblandat"], sleet:["🌨️","Snöblandat regn"], heavysleet:["🌨️","Snöblandat regn"],
+        lightsleetshowers:["🌨️","Snöblandade skurar"], sleetshowers:["🌨️","Snöblandade skurar"], heavysleetshowers:["🌨️","Snöblandade skurar"],
+        lightsnow:["🌨️","Lätt snö"], snow:["❄️","Snö"], heavysnow:["❄️","Kraftig snö"],
+        lightsnowshowers:["🌨️","Snöbyar"], snowshowers:["🌨️","Snöbyar"], heavysnowshowers:["❄️","Snöbyar"]
+      };
+      var m=map[base]||["🌡️","Prognos"];
+      return {emoji:m[0], text:m[1]};
+    }
+  }catch(e){}
+})();
+</script>
+<script>/*tidigare-dagar-toggle*/(function(){
+  var nav=document.querySelector('nav.topnav'); if(!nav) return;
+  var now=new Date(); now.setHours(0,0,0,0);
+  var today=null,nextUp=null;
+  nav.querySelectorAll('[data-navdate]').forEach(function(a){
+    var p=a.getAttribute('data-navdate').split('-');
+    var d=new Date(+p[0],+p[1]-1,+p[2]); d.setHours(0,0,0,0); a.__nd=d;
+    if(d<now){ a.classList.add('nav-past'); }
+    if(d.getTime()===now.getTime()) today=a;
+    if(d>=now && (!nextUp || d<nextUp.__nd)) nextUp=a;
+  });
+  var todayBtn=today||nextUp; if(todayBtn) todayBtn.classList.add('navbtn-today');
+  var past=nav.querySelectorAll('.nav-past');
+  var btnA=document.getElementById('nav-earlier-right'), btnB=null;
+  if(btnA && past.length){
+    var last=past[past.length-1];
+    btnB=btnA.cloneNode(true); btnB.id='nav-earlier-left';
+    btnB.classList.remove('navbtn-earlier-right'); btnB.classList.add('navbtn-earlier-left');
+    btnB.setAttribute('onclick',"gmToggleEarlier(event,'B')");
+    last.parentNode.insertBefore(btnB, last.nextSibling);
+    btnA.style.display=''; btnB.style.display='';
+  } else if(btnA){ btnA.style.display='none'; }
+  function labels(){ var open=!nav.classList.contains('hide-past'); [btnA,btnB].forEach(function(b){ if(!b) return; var l=b.querySelector('.nb-label'); l.textContent = open ? 'St\u00e4ng tidigare dagar' : 'Visa tidigare dagar'; }); }
+  function centerCur(){ var c=nav.querySelector('.navbtn-current'); if(!c) return; var nr=nav.getBoundingClientRect(), cr=c.getBoundingClientRect(); nav.scrollLeft += (cr.left-nr.left)-(nav.clientWidth/2)+(c.clientWidth/2); }
+  if(btnA && past.length && !nav.querySelector('.navbtn-current.nav-past')) nav.classList.add('hide-past');
+  labels();
+  requestAnimationFrame(centerCur);
+  /* Håll den klickade knappen kvar på exakt samma plats i vyn när dagarna vecklas ut/ihop */
+  window.gmToggleEarlier=function(e,which){ if(e){e.preventDefault();}
+    var btn = which==='A' ? btnA : btnB;
+    var before = btn ? (btn.getBoundingClientRect().left - nav.getBoundingClientRect().left) : 0;
+    nav.classList.toggle('hide-past'); labels();
+    requestAnimationFrame(function(){
+      if(btn){ var after = btn.getBoundingClientRect().left - nav.getBoundingClientRect().left; nav.scrollLeft += (after - before); }
+    });
+  };
+})();</script>
+<script src="/scennav/scenes.js"></script>
+<script src="/scennav/scennav-day.js"></script>
+
+<script src="/chat/config.js"></script>
+<script src="/chat/gm-backend.js"></script>
+<script src="/chat/chat-inject.js"></script>
+<script src="/chat/chat.js"></script>
+<script src="/chat/scene-days.js"></script>
+<script src="/chat/scene-jump.js"></script>
+<script src="/chat/inbox.js"></script>
+<script src="/chat/now-scroll.js"></script>
+<script src="/chat/scenlevel.js"></script>
+<script src="/chat/manus-data.js"></script>
+<script src="/chat/manus-reader.js"></script>
+<script src="/chat/livecount.js"></script>
+<script src="/chat/andra-dagen.js"></script>
+</body>
+</html>
