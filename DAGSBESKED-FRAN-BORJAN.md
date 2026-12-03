@@ -360,8 +360,21 @@ Kopiera `stil.css` ur mallen. Bygger du ändå för hand, är det här punkterna
 - **Bockrutan** är 17 px, men med osynlig större tryckyta.
 - **Kontaktlistan** är en svart fällbar list med vit kropp och gula telefonknappar.
 - **Ändringsmarkeringen är grön** (`#2E9B2E`, ljusgrön botten, grön bricka).
-- `Barlow` i löptext, `Barlow Condensed` (reserv `Arial Narrow`) i rubriker och
-  etiketter. Inget nedladdat typsnitt. Brödtext 17 px, radavstånd 1.35. Mobilen först.
+- **Typsnitt – skriv de här två raderna ordagrant, ändra dem inte:**
+
+```css
+/* löptext */
+font-family:"Barlow",-apple-system,"Segoe UI",Roboto,sans-serif;
+/* rubriker, dagnummer, klockslag, scennummer, knappetiketter */
+font-family:"Barlow Condensed","Arial Narrow",sans-serif;
+```
+
+  **Ladda inte ner typsnittet** – ingen Google Fonts-länk, ingen `@font-face`. Sidan
+  ska öppna direkt även med dålig mottagning på inspelningsplatsen. Lägger man in en
+  typsnittslänk ser sajten annorlunda ut än de andra dagsbeskeden, och det är nästan
+  alltid förklaringen när någon tycker att fonten ser fel ut.
+
+- Brödtext 17 px, radavstånd 1.35. Mobilen först.
 
 ### 13. Bygg i den här ordningen
 
