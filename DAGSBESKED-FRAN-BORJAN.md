@@ -64,6 +64,9 @@ och du kan ta med den till vem som helst.
 - Scener bockas av när de är filmade, och siffrorna räknar själva.
 - Översikter: hela manuset scen för scen, manusdagar, kostymkontinuitet, schema och
   vad som återstår.
+- Manuset och inspelningsplanen ligger som flikar överst, med en liten gul lapp som
+  säger vilken version PDF:en är – till exempel arbetstiteln, om filmen bytt namn sedan
+  manuset skrevs. Då slipper laget undra om de öppnat rätt fil.
 
 ---
 
