@@ -360,6 +360,38 @@ Kopiera `stil.css` ur mallen. Bygger du ändå för hand, är det här punkterna
 - **Bockrutan** är 17 px, men med osynlig större tryckyta.
 - **Kontaktlistan** är en svart fällbar list med vit kropp och gula telefonknappar.
 - **Ändringsmarkeringen är grön** (`#2E9B2E`, ljusgrön botten, grön bricka).
+- **Vänsterkanten – tidslinjen. Kopiera de här sex raderna ordagrant:**
+
+```css
+.timeline{position:relative;padding-left:20px;}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;
+  width:4px;background:var(--gold);border-radius:2px;}
+.stop{position:relative;margin-bottom:10px;}
+.stop::before{content:"";position:absolute;left:-18px;top:16px;width:12px;height:12px;
+  border-radius:50%;background:var(--ink);border:3px solid var(--gold);}
+.band{background:var(--gold);color:var(--ink);border-radius:10px;padding:10px 14px;
+  font-weight:700;font-size:15px;margin-bottom:10px;position:relative;}
+.band::before{content:"";position:absolute;left:-18px;top:14px;width:12px;height:12px;
+  border-radius:50%;background:var(--gold);border:3px solid var(--ink);}
+```
+
+  Tre detaljer som nästan alltid blir fel när man bygger för hand:
+
+  1. **De två prickarna är inverterade mot varandra.** Scenens prick är mörk med
+     guldring (`background:var(--ink);border:3px solid var(--gold)`). Bandets prick är
+     guld med mörk ring — tvärtom. Det är så ett band läses som ett avbrott i dagen
+     och inte som ännu en scen.
+  2. **Prickarna ligger utanför kortet,** på `left:-18px`, och olika högt: scenen
+     `top:16px`, bandet `top:14px`, så att båda hamnar mitt för sin första textrad.
+  3. **Linjen slutar 6 px in** i båda ändar (`top:6px;bottom:6px`), den går alltså inte
+     hela vägen ut. Avståndet mellan korten är 10 px, inte mer.
+
+- **Klockslaget i scenkortet har ingen egen CSS-regel.** `<span class="tid">08:30</span>`
+  ärver löptexten, 17 px. Gör den inte guldfärgad, inte Barlow Condensed och inte
+  större — då tar den över kortet från scennumret, som är det som ska synas först.
+  Raden överst i kortet är `.scard .top{display:flex;align-items:baseline;gap:10px;
+  flex-wrap:wrap;}`, och scennumret är den mörka rutan med guld text.
+
 - **Typsnitt – skriv de här två raderna ordagrant, ändra dem inte:**
 
 ```css
