@@ -35,6 +35,12 @@ https://github.com/HakHam-cell/dagsbesked-mall
 Exempelsidan och alla exempel i filerna är påhittade – film, personer, telefonnummer,
 repliker. Byt dem mot era egna.
 
+## Har du redan en sajt?
+
+Kör inte guiden på den — den bygger från noll. Använd
+`UPPDATERING-till-befintliga-sajter.md` i stället, som bara innehåller rättelser att
+göra på en sajt som redan fungerar.
+
 ## Två saker att veta
 
 - **Nycklar.** Där det står `DIN_API_KEY`, `DITT-PROJEKT` eller `DITT_ADMINLOSENORD`
